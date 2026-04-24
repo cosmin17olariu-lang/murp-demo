@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MURP — Refuzul Asumat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pergament: #F1E8D5;
+            --pergament-2: #E6D9BE;
+            --ink: #1A120B;
+            --sepia: #8B5A2B;
+            --sangvin: #7A1515;
+            --aur-ars: #C9941E;
+            --neon-verde: #39FF14;
+            --albastru-msn: #0054E3;
+            --roz-hot: #FF2D95;
+        }
+
+        * { cursor: none !important; box-sizing: border-box; }
+        body {
+            background-color: var(--pergament);
+            color: var(--ink);
+            font-family: 'Instrument Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        #custom-cursor {
+            position: fixed; top: 0; left: 0;
+            width: 14px; height: 14px;
+            background-color: var(--roz-hot);
+            border-radius: 0;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.1s, height 0.1s, border-radius 0.2s;
+            mix-blend-mode: difference;
+        }
+        .cursor-hover #custom-cursor {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background-color: var(--neon-verde);
+        }
+
+        .font-fraunces { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+        .font-mono { font-family: 'IBM Plex Mono', monospace; }
+        .font-western { font-family: 'Alfa Slab One', serif; text-transform: uppercase; letter-spacing: 1px; }
+        .font-pixel { font-family: 'VT323', monospace; text-transform: uppercase; }
+        .font-hand { font-family: 'Caveat', cursive; font-size: 1.5em; line-height: 1; }
+        .font-jersey { font-family: 'Alfa Slab One', serif; font-size: 8rem; line-height: 0.8; opacity: 0.1; }
+
+        .sticker {
+            position: absolute;
+            padding: 4px 12px;
+            font-weight: bold;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            border: 2px solid black;
+            z-index: 50;
+            white-space: nowrap;
+        }
+        .sticker-neon { background: var(--neon-verde); color: black; font-family: 'VT323'; font-size: 1.5rem; }
+        .sticker-hot { background: var(--roz-hot); color: white; font-family: 'IBM Plex Mono'; text-transform: uppercase; }
+        .sticker-white { background: white; color: black; font-family: 'Alfa Slab One'; }
+        
+        .diagonal-band {
+            position: absolute;
+            top: 20px; right: -40px;
+            background: var(--sangvin); color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-family: 'VT323'; font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            z-index: 60;
+        }
+
+        .hand-note {
+            position: absolute;
+            color: red;
+            transform: rotate(-5deg);
+            z-index: 40;
+        }
+
+        .baroque-flower {
+            position: absolute;
+            mix-blend-mode: multiply;
+            opacity: 0.3;
+            pointer-events: none;
+            filter: grayscale(100%) contrast(150%);
+            z-index: 0;
+        }
+
+        .win-95-box {
+            background-color: #c0c0c0;
+            border-top: 2px solid white; border-left: 2px solid white;
+            border-bottom: 2px solid #555; border-right: 2px solid #555;
+            padding: 2px;
+            color: black;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+        .win-95-header {
+            background-color: var(--albastru-msn);
+            color: white;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            padding: 2px 5px;
+            display: flex; justify-content: space-between;
+        }
+
+        .rave-box {
+            background-color: black;
+            color: var(--neon-verde);
+            border: 3px dashed var(--roz-hot);
+            padding: 20px;
+            font-family: 'VT323', monospace;
+        }
+
+        .crt-scanlines {
+            position: relative;
+        }
+        .crt-scanlines::after {
+            content: " ";
+            display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .trading-card {
+            border: 8px solid var(--ink);
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #d4cbb8 100%);
+            padding: 12px;
+            position: relative;
+            box-shadow: 10px 10px 0px var(--sangvin);
+            transition: transform 0.2s;
+        }
+        .trading-card:hover { transform: translateY(-5px) rotate(1deg); }
+        .card-stat { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--ink); padding: 4px 0; font-size: 0.8rem; }
+
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        .page-view { display: none; opacity: 0; }
+        .page-view.active { display: block; opacity: 1; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--pergament); border-left: 2px solid var(--ink); }
+        ::-webkit-scrollbar-thumb { background: var(--ink); }
+
+    </style>
+</head>
+<body class="relative selection:bg-[var(--neon-verde)] selection:text-black">
+
+    <div id="custom-cursor"></div>
+
+    <nav class="fixed top-4 w-full z-50 p-4 flex justify-between items-start pointer-events-none">
+        <div class="bg-white border-2 border-black p-1 pointer-events-auto shadow-[4px_4px_0px_rgba(0,0,0,1)]">
+            <a href="#home" class="font-western text-2xl hover-trigger text-[var(--albastru-msn)] hover:text-[var(--roz-hot)] transition-colors">MURP.EXE</a>
+        </div>
+        <div class="flex flex-col gap-2 pointer-events-auto items-end">
+            <a href="#naked" class="win-95-box hover-trigger px-4 py-1 font-mono text-sm shadow-md text-right w-32">Piesa III</a>
+            <a href="#manifesto" class="win-95-box hover-trigger px-4 py-1 font-mono text-sm shadow-md text-right w-32">Manifest</a>
+            <button class="bg-[var(--sangvin)] text-white border-2 border-black font-pixel px-4 py-1 text-xl hover-trigger hover:bg-black transition-colors rotate-2 shadow-[2px_2px_0_#000] mt-2">INVENTAR [0]</button>
+        </div>
+    </nav>
+
+    <main id="app-container" class="pt-24">
+        
+        <!-- ==========================================
+             PAGE 1: HOMEPAGE (/)
+        =========================================== -->
+        <div id="page-home" class="page-view active">
+            
+            <section class="min-h-[85vh] relative flex items-center justify-center overflow-hidden border-b-8 border-ink">
+                <img src="https://images.unsplash.com/photo-1578301978018-3005759f48f7?auto=format&fit=crop&q=80&w=600" class="baroque-flower w-[600px] -left-20 -bottom-20 rotate-12" alt="flower">
+                
+                <div class="container mx-auto px-6 relative w-full h-full flex flex-col md:flex-row items-center justify-between z-10">
+                    
+                    <div class="flex flex-col text-[12vw] md:text-[8vw] font-fraunces leading-[0.8] relative z-20">
+                        <span class="italic font-black text-[var(--sangvin)]">NAKED</span>
+                        <span class="ml-12 md:ml-24 opacity-80 z-20">TRUTH.</span>
+                        <div class="hand-note top-0 -left-10 font-hand text-3xl hidden md:block w-48 text-[var(--albastru-msn)]">scroll, dacă îndrăznești</div>
+                    </div>
+
+                    <!-- AICI am pus poza de moodboard potrivită pentru poster (Băiatul cu neon) -->
+                    <div class="relative mt-12 md:mt-0 md:mr-12 rotate-[-5deg] bg-[var(--pergament-2)] border-[10px] border-double border-[var(--sepia)] p-6 max-w-sm text-center shadow-xl">
+                        <h2 class="font-western text-4xl mb-4 text-black">WANTED:</h2>
+                        <div class="bg-black text-[var(--pergament)] font-mono px-2 py-1 mb-4">MEDIOCRITATEA</div>
+                        <img src="image_b3f336.png" class="w-full grayscale contrast-125 sepia-[0.3]" alt="Moodboard Boy">
+                        <div class="font-pixel text-xl mt-4 text-[var(--sangvin)] blink">REWARD: $0.00</div>
+                        <div class="sticker sticker-neon top-[-30px] right-[-40px] rotate-[15deg]">DROP 01 - LIVE NOW</div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-10 right-10 font-pixel text-3xl text-[var(--roz-hot)] select-none pointer-events-none">&lt;3</div>
+            </section>
+
+            <!-- AICI sunt imaginile curate, fară grayscale, pentru fiecare produs -->
+            <section class="py-24 bg-[var(--pergament-2)] border-b-4 border-dashed border-ink overflow-hidden relative">
+                <div class="absolute top-10 left-0 w-full text-center font-jersey opacity-5 pointer-events-none">01 02 03</div>
+
+                <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+                    
+                    <!-- Card 1 (Broken) -->
+                    <div class="trading-card bg-white cursor-pointer hover-trigger" onclick="window.location.hash='#broken'">
+                        <div class="sticker sticker-white -top-4 -left-4 -rotate-6">LIMITED</div>
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-4">
+                            <!-- Fără grayscale pentru a se vedea inimile roșii -->
+                            <img src="image_a4f352.jpg" class="w-full h-full object-cover" alt="Broken">
+                            <div class="absolute top-2 right-2 bg-black text-white font-western px-2 rounded-full">I</div>
+                        </div>
+                        <h3 class="font-western text-2xl mb-2 text-center text-[var(--albastru-msn)]">BROKEN</h3>
+                        <div class="font-mono text-sm bg-[var(--pergament)] p-2 border border-black">
+                            <div class="card-stat"><span>Rarity</span> <span>Epic</span></div>
+                            <div class="card-stat"><span>Drop</span> <span>Season 1</span></div>
+                            <div class="card-stat"><span>ATK</span> <span>+5 Shock</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Shocked) -->
+                    <div class="trading-card bg-white cursor-pointer hover-trigger md:mt-12" onclick="window.location.hash='#shocked'">
+                        <div class="sticker sticker-hot -top-4 -right-4 rotate-6 z-20">HOT</div>
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-4 crt-scanlines">
+                            <!-- Fără grayscale pentru a se vedea fulgerele -->
+                            <img src="image_a4f338.jpg" class="w-full h-full object-cover contrast-125" alt="Shocked">
+                            <div class="absolute top-2 right-2 bg-black text-white font-western px-2 rounded-full">II</div>
+                        </div>
+                        <h3 class="font-western text-2xl mb-2 text-center text-[var(--sangvin)]">SHOCKED</h3>
+                        <div class="font-mono text-sm bg-[var(--pergament)] p-2 border border-black">
+                            <div class="card-stat"><span>Rarity</span> <span>Rare</span></div>
+                            <div class="card-stat"><span>Drop</span> <span>Season 1</span></div>
+                            <div class="card-stat"><span>DEF</span> <span>+8 Ego</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 (Naked) -->
+                    <div class="trading-card bg-white cursor-pointer hover-trigger" onclick="window.location.hash='#naked'">
+                        <div class="sticker sticker-neon -bottom-4 right-10 -rotate-12 z-20">FAN FAVORITE</div>
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-4">
+                            <img src="image_a4f31d.jpg" class="w-full h-full object-cover" alt="Naked">
+                            <div class="absolute top-2 right-2 bg-black text-white font-western px-2 rounded-full">III</div>
+                        </div>
+                        <h3 class="font-western text-2xl mb-2 text-center text-black">NAKED</h3>
+                        <div class="font-mono text-sm bg-[var(--pergament)] p-2 border border-black">
+                            <div class="card-stat"><span>Rarity</span> <span>Legendary</span></div>
+                            <div class="card-stat"><span>Drop</span> <span>Season 1</span></div>
+                            <div class="card-stat"><span>ATK</span> <span>+9 Confort</span></div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="mt-16 w-full overflow-hidden bg-black text-white font-pixel py-2 text-center border-y-2 border-[var(--roz-hot)]">
+                    <span class="mr-4">***</span> COLLECT ALL 3 // TRADE WITH FRIENDS // CULT MEMBERSHIP UNLOCKED <span class="ml-4">***</span>
+                </div>
+            </section>
+
+            <!-- AICI am pus poza de moodboard (Mâna Uriașă) ca Portret Editorial, așa cum e logic -->
+            <section class="py-24 px-6 relative">
+                <div class="container mx-auto max-w-5xl bg-white border-2 border-black shadow-[15px_15px_0_var(--ink)] p-8 md:p-12 relative">
+                    
+                    <div class="sticker bg-black text-white font-western text-sm top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">EDITORIAL EXCLUSIV</div>
+                    
+                    <h2 class="font-fraunces italic font-black text-4xl md:text-6xl text-center mb-4 leading-tight">
+                        "MURP: De ce te uiți la chiloți când ai putea să te uiți la cer"
+                    </h2>
+                    <div class="text-center font-mono uppercase text-sm border-b-2 border-black pb-4 mb-8">
+                        Interviu necenzurat cu fondatorul
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                        <div class="hand-note top-1/4 -right-12 rotate-12 text-2xl">trai nebun!! -></div>
+                        <div class="hand-note bottom-10 left-10 -rotate-12 text-3xl w-32">delușinați complet</div>
+
+                        <div class="crt-scanlines border border-black p-2 bg-[#eee]">
+                            <img src="image_b3f339.png" class="w-full grayscale contrast-125" alt="Founder Portrait">
+                            <div class="font-pixel text-[10px] mt-1 text-right">IMG_4901.JPG</div>
+                        </div>
+
+                        <div class="font-serif text-lg text-justify relative" style="column-count: 1;">
+                            <p><span class="float-left text-7xl font-western leading-[0.8] mt-2 mr-2 text-[var(--albastru-msn)]">I</span>ntr-o industrie amorțită de elastic ieftin și poze generice pe alb, am decis că este momentul unei ofensive. Am luat bumbacul și l-am tratat ca pe un obiect de galerie. Boxerii nu mai sunt lenjerie. Sunt arme albe estetice.</p>
+                            <div class="bg-[var(--sangvin)] text-white p-4 font-western text-xl rotate-1 my-6 shadow-md relative">
+                                <span class="absolute -top-3 -left-3 font-hand text-[var(--neon-verde)] text-3xl">!</span>
+                                "Dacă cineva ne numește premium, îl dăm în judecată."
+                            </div>
+                            <p class="relative">
+                                Vrem să construim un cult, nu un coș de cumpărături. Vrem clienți care să poarte produsele noastre și să se simtă <span class="bg-black text-[var(--neon-verde)] px-1 font-pixel uppercase">CENZURAT PENTRU PUBLIC</span>. În ziua în care devenim "drăguți", închidem fabrica.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 border-y border-ink bg-gray-100 relative">
+                <div class="diagonal-band right-[-60px] top-[100px] shadow-[0_0_15px_red]">BANNED FROM TIKTOK</div>
+                <div class="container mx-auto max-w-[1400px]">
+                    <h2 class="font-western text-5xl mb-16 text-center underline decoration-wavy decoration-[var(--roz-hot)] underline-offset-8">MECANICA</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                        <div class="win-95-box h-full flex flex-col shadow-[4px_4px_0_#000]">
+                            <div class="win-95-header">
+                                <span>Pasul_I.exe</span>
+                                <div class="flex gap-1"><span class="bg-[#c0c0c0] text-black px-1 leading-none text-[10px] font-bold border border-white border-b-gray-500 border-r-gray-500 cursor-pointer">_</span><span class="bg-[#c0c0c0] text-black px-1 leading-none text-[10px] font-bold border border-white border-b-gray-500 border-r-gray-500 cursor-pointer">X</span></div>
+                            </div>
+                            <div class="p-6 bg-white m-1 flex-grow border border-gray-400 border-b-white border-r-white font-mono text-sm">
+                                <div class="w-16 h-16 float-left mr-4 border-2 border-black p-1 bg-black text-[var(--neon-verde)] flex items-center justify-center font-pixel text-xl">.EXE</div>
+                                <strong>Alegerea Piesei</strong><br><br>
+                                Nu cauți confort. Cauți intenție. Identifică starea care îți aparține. Dă dublu-click pentru a bloca selecția. Sistemul a înregistrat poftele tale.
+                            </div>
+                        </div>
+                        <div class="rave-box h-full flex flex-col items-center justify-center text-center transform md:rotate-2 relative shadow-[10px_10px_0_var(--ink)]">
+                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30"></div>
+                            <h3 class="text-5xl mb-4 font-black tracking-widest relative z-10" style="text-shadow: 2px 2px #FF2D95;">PAS 02</h3>
+                            <p class="text-2xl leading-none relative z-10">PRIMEȘTI ÎN<br><span class="text-6xl text-white">48H</span><br>TĂIOS. FĂRĂ ÎNTÂRZIERI.</p>
+                            <div class="mt-4 border border-[var(--neon-verde)] p-1 text-sm bg-black relative z-10">UNDERGROUND DROP ONLY</div>
+                        </div>
+                        <div class="bg-[var(--pergament)] h-full p-8 border-l-4 border-[var(--sangvin)] relative">
+                            <div class="font-fraunces text-7xl italic text-[var(--sepia)] opacity-20 absolute top-4 left-4">III</div>
+                            <h3 class="font-fraunces italic font-black text-3xl mb-4 relative z-10 text-[var(--sangvin)]">Te transformi</h3>
+                            <p class="font-serif text-lg leading-relaxed relative z-10">
+                                Imposibil de ignorat. Odată ce piesa atinge pielea, vechea identitate este ștearsă. Protocolul este complet. Ridicolul asumat devine armură.
+                            </p>
+                            <div class="hand-note bottom-4 right-4 text-xl">Amin? Nu. MURP.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 bg-[#E8EBED]">
+                <!-- Section Content Kept (Forum) -->
+                <div class="container mx-auto max-w-4xl border border-[#A5B6C6] bg-white text-sm font-sans">
+                    <div class="bg-gradient-to-b from-[#D1D9E0] to-[#E3E8EC] p-2 border-b border-[#A5B6C6] flex justify-between items-center">
+                        <strong class="text-[#204A87]">Forum > Discuții Generale > CULT MURP</strong>
+                        <div class="sticker sticker-white rotate-6 text-xs right-10 absolute">TOPIC ÎNCHIS</div>
+                    </div>
+                    <div class="flex border-b border-[#A5B6C6]">
+                        <div class="w-1/4 bg-[#F2F6F8] p-4 border-r border-[#A5B6C6] text-center">
+                            <strong class="text-[#204A87] block mb-2 break-words">xXx_MURP_xXx</strong>
+                            <div class="w-16 h-16 bg-gray-300 border border-gray-400 mx-auto mb-2 flex items-center justify-center font-pixel text-xs">AVATAR</div>
+                            <span class="text-[10px] text-gray-500 block">Posts: 1,337</span>
+                        </div>
+                        <div class="w-3/4 p-4 relative">
+                            <span class="text-xs text-gray-400 absolute top-2 right-2">Postat: 03:47 AM, Oct 2008</span>
+                            <p class="mt-4 font-mono">Am primit "Naked" ieri. Am dezbrăcat minciuna și am rămas cu esența. Prietena zice că sunt nebun. I-am zis că e un șoc vizual necesar. 10/10 will buy again.</p>
+                            <div class="mt-8 pt-2 border-t border-dotted border-gray-300 text-[10px] text-gray-500 italic">
+                                __________________<br>"Refuzul asumat e singura regulă."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             PAGE 2.1: PRODUCT PAGE (/broken)
+        =========================================== -->
+        <div id="page-broken" class="page-view">
+            <section class="min-h-screen pt-24 pb-12 flex items-center justify-center bg-gray-200 border-b-[20px] border-[var(--ink)] relative">
+                <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Ctext x=\'10\' y=\'30\' font-family=\'monospace\' font-size=\'10\' fill=\'black\'%3EMURP%3C/text%3E%3C/svg%3E');"></div>
+                
+                <div class="trading-card w-[90%] max-w-lg aspect-[2/3] bg-white z-10 flex flex-col p-4 md:p-6 scale-[0.9] md:scale-100">
+                    <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">
+                        <span class="font-western text-2xl text-[var(--albastru-msn)]">MURP</span>
+                        <span class="font-jersey text-6xl text-black opacity-100 relative top-4">I</span>
+                    </div>
+                    <div class="flex-grow bg-gray-300 border-4 border-black overflow-hidden relative crt-scanlines">
+                        <img src="image_a4f352.jpg" class="w-full h-full object-cover contrast-110" alt="Broken Product">
+                        <div class="hand-note font-hand text-5xl text-[var(--roz-hot)] bottom-10 left-10 -rotate-12 opacity-80 z-50 mix-blend-screen">Cactus Jack...</div>
+                    </div>
+                    <div class="mt-4 bg-black text-white p-3 border-2 border-white font-mono text-xs uppercase flex justify-between items-center shadow-[inset_0_0_10px_var(--albastru-msn)]">
+                        <span class="text-[var(--albastru-msn)] font-bold text-lg tracking-widest">BROKEN</span>
+                        <span>DROP 01</span>
+                        <span class="text-[var(--roz-hot)] blink">RARITY: EPIC</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeria corectata pentru BROKEN -->
+            <section class="py-24 px-6 bg-black text-white">
+                <div class="container mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 relative">
+                    <div class="sticker sticker-white top-[-20px] left-10 rotate-[-5deg]">MATERIAL EVIDENCE</div>
+                    <div class="md:col-span-5 h-[60vh] border-4 border-white p-2">
+                        <img src="image_a4f352.jpg" class="w-full h-full object-cover" alt="Detail 1">
+                    </div>
+                    <div class="md:col-span-4 h-[40vh] md:mt-24 border-8 border-[var(--albastru-msn)] crt-scanlines p-1 bg-gray-400">
+                        <img src="image_a4f352.jpg" class="w-full h-full object-cover sepia-[0.8] contrast-150" alt="Detail 2">
+                        <div class="bg-[var(--albastru-msn)] text-white font-mono text-[10px] p-1">view_source.jpg</div>
+                    </div>
+                    <div class="md:col-span-3 h-[50vh] mt-12 relative">
+                        <img src="image_a4f352.jpg" class="w-full h-full object-cover scale-150" alt="Detail 3">
+                        <div class="sticker sticker-hot top-10 -left-10 rotate-12">DETAIL SHOT</div>
+                        <div class="hand-note font-hand text-4xl text-[var(--neon-verde)] bottom-20 left-10">vezi cusătura? -></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 border-t-8 border-black overflow-hidden relative">
+                <div class="diagonal-band left-[-60px] top-[100px] shadow-[0_0_15px_red] bg-black">COLECȚIONEAZĂ-LE</div>
+                <h2 class="font-western text-5xl text-center mb-16">ALTE CĂRȚI ÎN PACHET</h2>
+                <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
+                    <a href="#shocked" class="trading-card bg-white cursor-pointer hover-trigger scale-90 md:col-start-2">
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-2">
+                            <img src="image_a4f338.jpg" class="w-full h-full object-cover" alt="Shocked">
+                        </div>
+                        <h3 class="font-western text-xl text-center text-black">II. SHOCKED</h3>
+                    </a>
+                    <a href="#naked" class="trading-card bg-white cursor-pointer hover-trigger scale-90 mt-8">
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-2">
+                            <img src="image_a4f31d.jpg" class="w-full h-full object-cover" alt="Naked">
+                        </div>
+                        <h3 class="font-western text-xl text-center text-black">III. NAKED</h3>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             PAGE 2.2: PRODUCT PAGE (/shocked)
+        =========================================== -->
+        <div id="page-shocked" class="page-view">
+            <section class="min-h-screen pt-24 pb-12 flex items-center justify-center bg-gray-200 border-b-[20px] border-[var(--ink)] relative">
+                <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Ctext x=\'10\' y=\'30\' font-family=\'monospace\' font-size=\'10\' fill=\'black\'%3EMURP%3C/text%3E%3C/svg%3E');"></div>
+                
+                <div class="trading-card w-[90%] max-w-lg aspect-[2/3] bg-white z-10 flex flex-col p-4 md:p-6 scale-[0.9] md:scale-100">
+                    <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">
+                        <span class="font-western text-2xl text-[var(--sangvin)]">MURP</span>
+                        <span class="font-jersey text-6xl text-black opacity-100 relative top-4">II</span>
+                    </div>
+                    <div class="flex-grow bg-gray-300 border-4 border-black overflow-hidden relative crt-scanlines">
+                        <img src="image_a4f338.jpg" class="w-full h-full object-cover contrast-125" alt="Shocked Product">
+                        <div class="hand-note font-hand text-5xl text-[var(--roz-hot)] bottom-10 left-10 -rotate-12 opacity-80 z-50 mix-blend-screen">Cactus Jack...</div>
+                    </div>
+                    <div class="mt-4 bg-black text-white p-3 border-2 border-white font-mono text-xs uppercase flex justify-between items-center shadow-[inset_0_0_10px_var(--sangvin)]">
+                        <span class="text-[var(--sangvin)] font-bold text-lg tracking-widest">SHOCKED</span>
+                        <span>DROP 01</span>
+                        <span class="text-[var(--roz-hot)] blink">RARITY: RARE</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeria corectata pentru SHOCKED -->
+            <section class="py-24 px-6 bg-black text-white">
+                <div class="container mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 relative">
+                    <div class="sticker sticker-white top-[-20px] left-10 rotate-[-5deg]">MATERIAL EVIDENCE</div>
+                    <div class="md:col-span-5 h-[60vh] border-4 border-white p-2">
+                        <img src="image_a4f338.jpg" class="w-full h-full object-cover" alt="Detail 1">
+                    </div>
+                    <div class="md:col-span-4 h-[40vh] md:mt-24 border-8 border-[var(--albastru-msn)] crt-scanlines p-1 bg-gray-400">
+                        <img src="image_a4f338.jpg" class="w-full h-full object-cover sepia-[0.8] contrast-150" alt="Detail 2">
+                        <div class="bg-[var(--albastru-msn)] text-white font-mono text-[10px] p-1">view_source.jpg</div>
+                    </div>
+                    <div class="md:col-span-3 h-[50vh] mt-12 relative">
+                        <img src="image_a4f338.jpg" class="w-full h-full object-cover scale-150" alt="Detail 3">
+                        <div class="sticker sticker-hot top-10 -left-10 rotate-12">DETAIL SHOT</div>
+                        <div class="hand-note font-hand text-4xl text-[var(--neon-verde)] bottom-20 left-10">vezi cusătura? -></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 border-t-8 border-black overflow-hidden relative">
+                <div class="diagonal-band left-[-60px] top-[100px] shadow-[0_0_15px_red] bg-black">COLECȚIONEAZĂ-LE</div>
+                <h2 class="font-western text-5xl text-center mb-16">ALTE CĂRȚI ÎN PACHET</h2>
+                <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
+                    <a href="#broken" class="trading-card bg-white cursor-pointer hover-trigger scale-90 md:col-start-2">
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-2">
+                            <img src="image_a4f352.jpg" class="w-full h-full object-cover" alt="Broken">
+                        </div>
+                        <h3 class="font-western text-xl text-center text-black">I. BROKEN</h3>
+                    </a>
+                    <a href="#naked" class="trading-card bg-white cursor-pointer hover-trigger scale-90 mt-8">
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-2">
+                            <img src="image_a4f31d.jpg" class="w-full h-full object-cover" alt="Naked">
+                        </div>
+                        <h3 class="font-western text-xl text-center text-black">III. NAKED</h3>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==========================================
+             PAGE 2.3: PRODUCT PAGE (/naked)
+        =========================================== -->
+        <div id="page-naked" class="page-view">
+            <section class="min-h-screen pt-24 pb-12 flex items-center justify-center bg-gray-200 border-b-[20px] border-[var(--ink)] relative">
+                <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Ctext x=\'10\' y=\'30\' font-family=\'monospace\' font-size=\'10\' fill=\'black\'%3EMURP%3C/text%3E%3C/svg%3E');"></div>
+                
+                <div class="trading-card w-[90%] max-w-lg aspect-[2/3] bg-white z-10 flex flex-col p-4 md:p-6 scale-[0.9] md:scale-100">
+                    <div class="flex justify-between items-end mb-4 border-b-4 border-black pb-2">
+                        <span class="font-western text-2xl text-[var(--sangvin)]">MURP</span>
+                        <span class="font-jersey text-6xl text-black opacity-100 relative top-4">III</span>
+                    </div>
+                    <div class="flex-grow bg-gray-300 border-4 border-black overflow-hidden relative crt-scanlines">
+                        <img src="image_a4f31d.jpg" class="w-full h-full object-cover contrast-125" alt="Naked Product">
+                        <div class="hand-note font-hand text-5xl text-[var(--roz-hot)] bottom-10 left-10 -rotate-12 opacity-80 z-50 mix-blend-screen">Cactus Jack...</div>
+                    </div>
+                    <div class="mt-4 bg-black text-white p-3 border-2 border-white font-mono text-xs uppercase flex justify-between items-center shadow-[inset_0_0_10px_var(--neon-verde)]">
+                        <span class="text-[var(--neon-verde)] font-bold text-lg tracking-widest">NAKED</span>
+                        <span>DROP 01</span>
+                        <span class="text-[var(--roz-hot)] blink">RARITY: LEGENDARY</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeria corectata pentru NAKED -->
+            <section class="py-24 px-6 bg-black text-white">
+                <div class="container mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 relative">
+                    <div class="sticker sticker-white top-[-20px] left-10 rotate-[-5deg]">MATERIAL EVIDENCE</div>
+                    <div class="md:col-span-5 h-[60vh] border-4 border-white p-2">
+                        <img src="image_a4f31d.jpg" class="w-full h-full object-cover" alt="Detail 1">
+                    </div>
+                    <div class="md:col-span-4 h-[40vh] md:mt-24 border-8 border-[var(--albastru-msn)] crt-scanlines p-1 bg-gray-400">
+                        <img src="image_a4f31d.jpg" class="w-full h-full object-cover sepia-[0.8] contrast-150" alt="Detail 2">
+                        <div class="bg-[var(--albastru-msn)] text-white font-mono text-[10px] p-1">view_source.jpg</div>
+                    </div>
+                    <div class="md:col-span-3 h-[50vh] mt-12 relative">
+                        <img src="image_a4f31d.jpg" class="w-full h-full object-cover scale-150" alt="Detail 3">
+                        <div class="sticker sticker-hot top-10 -left-10 rotate-12">DETAIL SHOT</div>
+                        <div class="hand-note font-hand text-4xl text-[var(--neon-verde)] bottom-20 left-10">vezi cusătura? -></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 px-6 border-t-8 border-black overflow-hidden relative">
+                <div class="diagonal-band left-[-60px] top-[100px] shadow-[0_0_15px_red] bg-black">COLECȚIONEAZĂ-LE</div>
+                <h2 class="font-western text-5xl text-center mb-16">ALTE CĂRȚI ÎN PACHET</h2>
+                <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
+                    <a href="#broken" class="trading-card bg-white cursor-pointer hover-trigger scale-90 md:col-start-2">
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-2">
+                            <img src="image_a4f352.jpg" class="w-full h-full object-cover" alt="Broken">
+                        </div>
+                        <h3 class="font-western text-xl text-center text-black">I. BROKEN</h3>
+                    </a>
+                    <a href="#shocked" class="trading-card bg-white cursor-pointer hover-trigger scale-90 mt-8">
+                        <div class="w-full aspect-[4/5] bg-gray-200 border-2 border-black overflow-hidden relative mb-2">
+                            <img src="image_a4f338.jpg" class="w-full h-full object-cover" alt="Shocked">
+                        </div>
+                        <h3 class="font-western text-xl text-center text-black">II. SHOCKED</h3>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==========================================
+             PAGE 3: MANIFESTO (/manifesto)
+        =========================================== -->
+        <div id="page-manifesto" class="page-view bg-white">
+            <section class="pt-32 pb-12 px-6 border-b-8 border-black relative">
+                <div class="container mx-auto max-w-5xl text-center relative z-10">
+                    <div class="font-mono text-sm bg-[var(--sangvin)] text-white inline-block px-2 py-1 mb-6 border border-black uppercase font-bold">ȘOC ȘI GROAZĂ ÎN INDUSTRIE</div>
+                    <h1 class="font-western text-5xl md:text-[5vw] leading-[0.9] text-black uppercase break-words drop-shadow-[4px_4px_0_var(--albastru-msn)]">
+                        MURP SPARGE LINIȘTEA: "AM RUPT CHILOTUL" DECLARĂ FONDATORUL
+                    </h1>
+                </div>
+            </section>
+
+            <section class="py-16 px-6">
+                <div class="container mx-auto max-w-4xl grid md:grid-cols-2 gap-12 text-lg font-sans leading-relaxed text-justify relative">
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-[var(--neon-verde)] text-black font-pixel text-2xl px-6 py-2 border-4 border-black rotate-1 z-20 blink shadow-[4px_4px_0_black]">
+                        UPDATE: BRANDUL A FOST BANAT PE TIKTOK
+                    </div>
+                    <div>
+                        <p class="mb-6"><span class="float-left text-6xl font-fraunces font-black leading-none mr-3 mt-1">N</span>e-am săturat de boxerii cumpărați la pachet de șase, cu elasticul care cedează. MURP e refuzul. Am construit un colaj agresiv între tabu și artă.</p>
+                    </div>
+                    <div class="relative">
+                        <div class="bg-gray-100 p-6 border-l-8 border-[var(--sangvin)] font-western text-2xl text-[var(--sangvin)] transform rotate-2 shadow-lg mb-8">
+                            "CHILOTUL ESTE DOAR PRETEXTUL. VINDEM O ATITUDINE AROGANTĂ."
+                        </div>
+                        
+                        <!-- AICI poza din moodboard pentru zona Trofeu -->
+                        <div class="crt-scanlines border-2 border-black p-1 bg-black text-white w-2/3 ml-auto mb-6 transform -rotate-1 shadow-[5px_5px_0_var(--roz-hot)]">
+                            <img src="image_b3f336.png" class="w-full grayscale" alt="Trophy">
+                            <p class="font-mono text-[10px] p-2 text-center text-[var(--neon-verde)]">FONDATORUL ȚINÂND TROFEUL, COLORIZAT 2025.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('custom-cursor');
+            const hoverTriggers = document.querySelectorAll('.hover-trigger, a, button, .cursor-pointer');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            hoverTriggers.forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => {
+                    document.body.classList.add('cursor-hover');
+                });
+                trigger.addEventListener('mouseleave', () => {
+                    document.body.classList.remove('cursor-hover');
+                });
+            });
+
+            const pages = {
+                'home': document.getElementById('page-home'),
+                'broken': document.getElementById('page-broken'),
+                'shocked': document.getElementById('page-shocked'),
+                'naked': document.getElementById('page-naked'),
+                'manifesto': document.getElementById('page-manifesto')
+            };
+
+            function navigateToHash() {
+                let hash = window.location.hash.substring(1);
+                if (!hash || !pages[hash]) hash = 'home'; 
+
+                Object.values(pages).forEach(page => {
+                    page.classList.remove('active');
+                    page.style.display = 'none';
+                });
+
+                pages[hash].style.display = 'block';
+                void pages[hash].offsetWidth;
+                pages[hash].classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            window.addEventListener('hashchange', navigateToHash);
+            if(window.location.hash) {
+                navigateToHash();
+            }
+        });
+    </script>
+</body>
+</html>
